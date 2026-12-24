@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090617">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEON WORLD">
+<link rel="manifest" href="manifest.json">
+<title>NEON WORLD</title>
+<style>
+:root{--bg:#090617;--panel:#15102b;--pink:#ff45ca;--cyan:#43eaff;--violet:#9a68ff;--muted:#b9afd5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3a1762 0,#130b2a 42%,#070510 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);display:flex;justify-content:center}
+.app{width:min(100%,620px);padding:22px 0 30px}.top{text-align:center;margin:10px 0 20px}h1{font-size:clamp(2.4rem,12vw,4rem);line-height:1;margin:0;letter-spacing:3px;text-shadow:0 0 8px var(--cyan),0 0 25px var(--pink)}.tag{letter-spacing:4px;color:#cbbaff;font-size:.7rem;margin-top:9px}
+.balance{display:flex;justify-content:space-between;align-items:center;background:#100b22;border:1px solid #55358a;border-radius:17px;padding:13px 16px;margin:18px 0}.balance strong{color:var(--cyan);font-size:1.35rem}.eyebrow{font-size:.7rem;letter-spacing:1.5px;color:var(--muted)}
+h2{font-size:1.15rem;margin:22px 2px 12px}.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode{min-height:142px;border:1px solid #64449c;border-radius:18px;background:linear-gradient(145deg,#21133d,#100b21);color:#fff;padding:16px;text-align:left;box-shadow:0 0 18px #9a68ff20;cursor:pointer}.mode:active,.btn:active{transform:scale(.98)}.emoji{font-size:2.1rem;display:block;margin-bottom:8px}.mode b{display:block;font-size:1rem}.mode small{color:#bdb0d8;display:block;margin-top:5px;line-height:1.3}
+.card{background:#100b22;border:1px solid #50347d;border-radius:20px;padding:18px;margin-top:14px}.hidden{display:none!important}.btn{border:0;border-radius:14px;padding:14px 16px;background:linear-gradient(90deg,#793cff,#d52ab4);color:#fff;font-weight:850;font-size:1rem;cursor:pointer;width:100%;margin-top:10px}.btn.secondary{background:#24183e;border:1px solid #7652ac}.back{background:none;border:0;color:var(--cyan);font-weight:700;font-size:1rem;padding:8px 0;cursor:pointer}
+.center{text-align:center}.big{font-size:2.4rem;font-weight:900;margin:15px 0;text-shadow:0 0 16px var(--pink)}.reels{display:flex;gap:8px;justify-content:center;margin:22px 0}.reel{width:28%;padding:18px 3px;background:#080615;border:1px solid #8a58d4;border-radius:15px;font-size:2.5rem;box-shadow:inset 0 0 15px #793cff55}
+.wheel{width:min(72vw,260px);aspect-ratio:1;border-radius:50%;margin:18px auto;background:conic-gradient(#ff45ca 0 45deg,#3bdeef 45deg 90deg,#9a68ff 90deg 135deg,#62f5a6 135deg 180deg,#ffcf55 180deg 225deg,#ff45ca 225deg 270deg,#3bdeef 270deg 315deg,#9a68ff 315deg);border:8px solid #d5c2ff;box-shadow:0 0 24px #a95bff88;display:grid;place-items:center;font-size:2rem}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.choice{padding:14px 8px;border-radius:13px;background:#211638;border:1px solid #7652ac;color:#fff;font-weight:800;font-size:1rem}
+.cards{font-size:2rem;letter-spacing:5px;min-height:65px;display:grid;place-items:center}.treasure{font-size:4rem;margin:12px}
+.notice{color:#c9bddf;min-height:28px;text-align:center;margin:12px 0;font-weight:650}.footer{text-align:center;color:#8e83aa;font-size:.7rem;line-height:1.5;margin:20px 10px}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><h1>NEON<br>WORLD</h1><div class="tag">ARCADE UNIVERSE</div></header>
+<div class="balance"><div><div class="eyebrow">TWÓJ WYNIK</div><strong id="points">0 pkt</strong></div><div class="eyebrow">POZIOM <b id="level">1</b></div></div>
+<section id="home"><h2>Wybierz tryb gry</h2><div class="modes">
+<button class="mode" data-mode="slots"><span class="emoji">🎰</span><b>Neonowe symbole</b><small>Dopasuj trzy symbole i zdobywaj punkty.</small></button>
+<button class="mode" data-mode="wheel"><span class="emoji">🎡</span><b>Koło fortuny</b><small>Zakreć i odbierz losowy bonus punktowy.</small></button>
+<button class="mode" data-mode="cards"><span class="emoji">🃏</span><b>Blackjack treningowy</b><small>Ćwicz dobieranie kart bez stawek.</small></button>
+<button class="mode" data-mode="roulette"><span class="emoji">🎲</span><b>Ruletka kolorów</b><small>Odgadnij kolor, aby zdobyć punkty.</small></button>
+<button class="mode" data-mode="treasure"><span class="emoji">💎</span><b>Skarby</b><small>Odkrywaj skrzynie i zbieraj kryształy.</small></button>
+<button class="mode" data-mode="records"><span class="emoji">🏆</span><b>Osiągnięcia</b><small>Sprawdź swój rekord i postępy.</small></button>
+</div></section>
+<section id="game" class="hidden"><button class="back" id="back">← Menu główne</button><div class="card center"><div class="eyebrow" id="gameLabel">TRYB GRY</div><h2 id="gameTitle">Gra</h2><div id="gameBody"></div><div class="notice" id="notice">Powodzenia!</div></div></section>
+<section id="records" class="hidden"><button class="back" id="recordsBack">← Menu główne</button><div class="card"><h2>🏆 Twoje osiągnięcia</h2><p>Łączny wynik: <b id="recordPoints">0</b> pkt</p><p>Poziom: <b id="recordLevel">1</b></p><p>Najlepszy wynik: <b id="best">0</b> pkt</p><p class="eyebrow">Punkty są wyłącznie wynikiem zręcznościowym. Nie można ich kupić ani wymienić na pieniądze.</p><button class="btn secondary" id="reset">Wyzeruj postęp</button></div></section>
+<p class="footer">NEON WORLD · Gra zręcznościowa na punkty<br>Bez prawdziwych pieniędzy, zakładów, wpłat i wypłat.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let points=Number(localStorage.nwPoints||0),best=Number(localStorage.nwBest||0),level=1+Math.floor(points/100),current="",deck=[],player=[],dealer=[];
+function save(){level=1+Math.floor(points/100);localStorage.nwPoints=points;localStorage.nwBest=best;$("points").textContent=points+" pkt";$("level").textContent=level}
+function award(n){points+=n;best=Math.max(best,points);save()}
+function show(mode){current=mode;$("home").classList.add("hidden");$("records").classList.add("hidden");$("game").classList.remove("hidden");$("gameBody").innerHTML="";$("notice").textContent="";const names={slots:"Neonowe symbole",wheel:"Koło fortuny",cards:"Blackjack treningowy",roulette:"Ruletka kolorów",treasure:"Skarby"};$("gameTitle").textContent=names[mode];$("gameLabel").textContent="TRYB ARCADE";({slots, wheel, cards, roulette, treasure})[mode]()}
+function menu(){$("game").classList.add("hidden");$("records").classList.add("hidden");$("home").classList.remove("hidden")}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{if(b.dataset.mode==="records"){records();return}show(b.dataset.mode)});
+$("back").onclick=menu;$("recordsBack").onclick=menu;
+function slots(){const symbols=["💎","⭐","🌙","🔔","🍀","⚡"];let reels=["❔","❔","❔"];function draw(){$("gameBody").innerHTML=`<div class="reels">${reels.map(x=>`<div class="reel">${x}</div>`).join("")}</div><button class="btn" id="spin">LOSOWANIE SYMBOLI</button>`;$("spin").onclick=()=>{reels=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);draw();let same=reels.every(x=>x===reels[0]);let pair=new Set(reels).size===2;if(same){award(30);$("notice").textContent="Trzy takie same! +30 pkt ✨"}else if(pair){award(10);$("notice").textContent="Dwie takie same! +10 pkt"}else{$("notice").textContent="Tym razem bez bonusu. Spróbuj ponownie!"}}}draw()}
+function wheel(){ $("gameBody").innerHTML=`<div class="wheel">✨</div><button class="btn" id="spinWheel">ZAKRĘĆ KOŁEM</button>`;$("spinWheel").onclick=()=>{let n=[5,10,15,20,25,30][Math.floor(Math.random()*6)];award(n);$("notice").textContent=`Wylosowano bonus: +${n} punktów!`; $("spinWheel").disabled=true;setTimeout(()=>{$("spinWheel").disabled=false},900)}}
+function makeDeck(){let vals=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];return vals.flatMap(v=>Array.from({length:4},()=>v)).sort(()=>Math.random()-.5)}
+function val(c){return c==="A"?11:["J","Q","K"].includes(c)?10:Number(c)}
+function total(hand){let t=hand.reduce((s,c)=>s+val(c),0),a=hand.filter(c=>c==="A").length;while(t>21&&a-- >0)t-=10;return t}
+function cards(){deck=makeDeck();player=[deck.pop(),deck.pop()];dealer=[deck.pop(),deck.pop()];render()}
+function render(){let p=total(player),d=total(dealer);$("gameBody").innerHTML=`<p>Twoje karty</p><div class="cards">${player.join("  ")}</div><b>${p} pkt</b><p>Karty krupiera</p><div class="cards">${dealer[0]}  ${"🂠"}</div><div class="choices"><button class="choice" id="hit">DOBIERZ</button><button class="choice" id="stand">ZOSTAŃ</button></div>`;$("hit").onclick=()=>{player.push(deck.pop());if(total(player)>21)finish("Przekroczono 21. Runda zakończona.");else render()};$("stand").onclick=()=>{while(total(dealer)<17)dealer.push(deck.pop());finish(total(dealer)>21||total(player)>total(dealer)?"Wygrana runda treningowa! +15 pkt":"Runda zakończona. Zagraj ponownie.")}}
+function finish(msg){if(msg.includes("+15"))award(15);$("notice").textContent=msg;$("gameBody").innerHTML+=`<button class="btn" id="again">NOWA RUNDA</button>`;$("again").onclick=cards}
+function roulette(){$("gameBody").innerHTML=`<p>Jaki kolor pojawi się na ekranie?</p><div class="choices"><button class="choice" data-c="Różowy">🩷 Różowy</button><button class="choice" data-c="Niebieski">💙 Niebieski</button><button class="choice" data-c="Zielony">💚 Zielony</button><button class="choice" data-c="Złoty">💛 Złoty</button></div>`;document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{let result=["Różowy","Niebieski","Zielony","Złoty"][Math.floor(Math.random()*4)];if(b.dataset.c===result){award(10);$("notice").textContent=`Trafiony kolor: ${result}! +10 pkt`}else $("notice").textContent=`Wylosowano ${result}. Następnym razem się uda!`;setTimeout(roulette,1100)})}
+function treasure(){let opened=false;$("gameBody").innerHTML=`<div class="treasure">🧰</div><p>Wybierz skrzynię i odkryj kryształowy bonus.</p><div class="choices">${[1,2,3].map(n=>`<button class="choice" data-chest="${n}">🎁 Skrzynia ${n}</button>`).join("")}</div>`;document.querySelectorAll("[data-chest]").forEach(b=>b.onclick=()=>{if(opened)return;opened=true;let n=[5,10,20][Math.floor(Math.random()*3)];award(n);b.textContent="💎 +"+n;$("notice").textContent=`Znalazłeś kryształy! +${n} pkt`;setTimeout(treasure,1300)})}
+function records(){$("home").classList.add("hidden");$("game").classList.add("hidden");$("records").classList.remove("hidden");$("recordPoints").textContent=points;$("recordLevel").textContent=level;$("best").textContent=best}
+$("reset").onclick=()=>{if(confirm("Na pewno wyzerować punkty i rekord?")){points=0;best=0;save();records()}};
+save();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>

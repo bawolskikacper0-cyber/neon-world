@@ -1,0 +1,10 @@
+{
+  "name": "NEON WORLD",
+  "short_name": "NEON WORLD",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090617",
+  "theme_color": "#090617",
+  "description": "Neonowa gra arcade na punkty",
+  "icons": []
+}
